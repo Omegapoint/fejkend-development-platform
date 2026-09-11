@@ -22,41 +22,40 @@ import type { User } from './user';
                 d="M5.3 10.6l10.4 6v11.1l-10.4-6v-11zm11.4-6.2l9.7 5.5-9.7 5.6V4.4z"
                 fill="#555AB9"
               />
-              <path d="M27.2 10.6v11.2l-10.5 6V16.5l10.5-6zM15.7 4.4v11L6 10l9.7-5.5z" fill="#91BAF8" />
+              <path
+                d="M27.2 10.6v11.2l-10.5 6V16.5l10.5-6zM15.7 4.4v11L6 10l9.7-5.5z"
+                fill="#91BAF8"
+              />
             </g>
           </svg>
           <h1>Acme</h1>
         </div>
         <div>
-          <div *ngIf="user">
+          @if (user) {
             <span class="welcome">
               Welcome, <b>{{ user.name }}</b
               >!
             </span>
             <storybook-button
-              *ngIf="user"
               size="small"
-              (onClick)="onLogout.emit($event)"
+              (clicked)="logout.emit($event)"
               label="Log out"
             ></storybook-button>
-          </div>
-          <div *ngIf="!user">
+          } @else {
             <storybook-button
-              *ngIf="!user"
               size="small"
               class="margin-left"
-              (onClick)="onLogin.emit($event)"
+              (clicked)="login.emit($event)"
               label="Log in"
             ></storybook-button>
             <storybook-button
-              *ngIf="!user"
               size="small"
               [primary]="true"
               class="margin-left"
-              (onClick)="onCreateAccount.emit($event)"
+              (clicked)="createAccount.emit($event)"
               label="Sign up"
             ></storybook-button>
-          </div>
+          }
         </div>
       </div>
     </header>
@@ -68,11 +67,11 @@ export class HeaderComponent {
   user: User | null = null;
 
   @Output()
-  onLogin = new EventEmitter<Event>();
+  login = new EventEmitter<Event>();
 
   @Output()
-  onLogout = new EventEmitter<Event>();
+  logout = new EventEmitter<Event>();
 
   @Output()
-  onCreateAccount = new EventEmitter<Event>();
+  createAccount = new EventEmitter<Event>();
 }
