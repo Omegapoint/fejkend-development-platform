@@ -24,10 +24,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css",
-              "src/mapleseed/global.css"
-            ]
+            "styles": ["src/styles.css", "src/mapleseed/global.css"]
           },
           "configurations": {
             "production": {
@@ -67,6 +64,12 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+          }
         },
         "storybook": {
           "builder": "@storybook/angular-vite:start-storybook",
