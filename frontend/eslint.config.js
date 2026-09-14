@@ -20,7 +20,7 @@ module.exports = tseslint.config(
         'error',
         {
           type: 'element',
-          prefix: ['app', 'storybook'],
+          prefix: ['app', 'storybook', 'mapleseed'],
           style: 'kebab-case',
         },
       ],
