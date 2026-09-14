@@ -1,12 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
+import { AccountsEffects } from '../api/store/accounts.effects';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideStore()],
+      providers: [provideStore(), provideEffects(AccountsEffects)],
     }).compileComponents();
   });
 
