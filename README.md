@@ -13,10 +13,14 @@ the frontend has something realistic to call.
 
 ```bash
 cd backend
-npm start
+./gradlew bootRun
 ```
 
 Server listens on `http://localhost:8080` and exposes `GET /exp-api/accounts`.
+Swagger UI is available at `http://localhost:8080/swagger-ui/index.html`, where
+you can inspect the API and try the endpoint directly from the browser.
+
+To run the backend tests, use `./gradlew test`.
 
 Each request is answered after a random delay (200–1500ms) with one of three
 fixed outcomes, picked at random: two different lists of accounts (fields:
