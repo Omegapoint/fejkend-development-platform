@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/angular-vite';
-import '../src/mapleseed/global.css';
+import '../src/mapleseed/global.css'; // storybook uses its own buildprocess separate from angular, thus we need to import this file here as well
 
 const preview: Preview = {
   parameters: {

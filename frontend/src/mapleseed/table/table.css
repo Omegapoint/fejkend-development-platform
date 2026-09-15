@@ -1,0 +1,64 @@
+.mapleseed-table {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.5;
+  /* Increased for better readability */
+  overflow-x: auto;
+  /* Helps with responsiveness on smaller screens */
+}
+
+.mapleseed-table caption {
+  padding-bottom: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--mineshaft);
+}
+
+.mapleseed-table table {
+  width: 100%;
+  border: 1px solid var(--warm-gray);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  /* Ensures the header background stays inside the rounded corners */
+  box-shadow: 0 4px 6px -1px var(--warm-gray);
+  /* Adds subtle depth */
+}
+
+.mapleseed-table :is(th, td) {
+  padding: 14px 16px;
+  /* Increased padding for an airy feel */
+  text-align: left;
+  border-bottom: 1px solid var(--warm-gray);
+  /* Removed the right border to avoid a cluttered grid look */
+}
+
+.mapleseed-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.mapleseed-table th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  /* Modern styling for table headers */
+  color: var(--marine);
+  /* Slightly muted text color so data stands out */
+  background-color: var(--warm-gray);
+  /* Header background */
+}
+
+.mapleseed-table thead tr:first-child th:first-child {
+  border-top-left-radius: 11px;
+}
+
+.mapleseed-table thead tr:first-child th:last-child {
+  border-top-right-radius: 11px;
+}
+
+.mapleseed-table td {
+  font-weight: 400;
+  /* Regular weight for body data is easier to read */
+  color: var(--mineshaft);
+}
