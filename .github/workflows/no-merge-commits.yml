@@ -1,0 +1,26 @@
+name: Check No Merge Commits
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-no-merges:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check for merge commits
+        run: |
+          MERGES=$(git rev-list --merges origin/${{ github.base_ref }}..HEAD)
+          if [ -n "$MERGES" ]; then
+            echo "::error::Merge commits found in PR! Please rebase onto ${{ github.base_ref }} instead of merging."
+            echo "Merge commits:"
+            git log --oneline --merges origin/${{ github.base_ref }}..HEAD
+            exit 1
+          fi
+          echo "No merge commits found in PR."
