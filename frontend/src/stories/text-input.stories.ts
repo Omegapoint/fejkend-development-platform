@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-import { TextInputComponent } from './text-input.component';
+import { TextInputComponent } from '../mapleseed/text-input/text-input.component';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 const meta: Meta<TextInputComponent> = {
