@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { ButtonComponent } from './button.component';
+import { ButtonComponent } from '../mapleseed/button/button.component';
 import type { User } from './user';
 
 @Component({
@@ -36,25 +36,18 @@ import type { User } from './user';
               Welcome, <b>{{ user.name }}</b
               >!
             </span>
-            <storybook-button
-              size="small"
-              (clicked)="logout.emit($event)"
-              label="Log out"
-            ></storybook-button>
+            <mapleseed-button (clicked)="logout.emit($event)" label="Log out"></mapleseed-button>
           } @else {
-            <storybook-button
-              size="small"
+            <mapleseed-button
               class="margin-left"
               (clicked)="login.emit($event)"
               label="Log in"
-            ></storybook-button>
-            <storybook-button
-              size="small"
-              [primary]="true"
+            ></mapleseed-button>
+            <mapleseed-button
               class="margin-left"
               (clicked)="createAccount.emit($event)"
               label="Sign up"
-            ></storybook-button>
+            ></mapleseed-button>
           }
         </div>
       </div>

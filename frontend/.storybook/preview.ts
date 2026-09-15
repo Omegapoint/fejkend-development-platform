@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/angular-vite';
+import '../src/mapleseed/global.css';
 
 const preview: Preview = {
   parameters: {
