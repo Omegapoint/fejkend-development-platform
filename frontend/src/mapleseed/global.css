@@ -5,4 +5,9 @@
   --petroleum: #286166;
   --marine: #003349;
   --mineshaft: #383838;
+
+  --tango-disabled: hsl(from var(--tango) h calc(s * 0.6) l);
+  --petroleum-disabled: hsl(from var(--petroleum) h calc(s * 0.4) calc(l * 0.8));
+  --tango-hover: hsl(from var(--tango) h s calc(l * 1.2));
+  --petroleum-hover: hsl(from var(--petroleum) h s calc(l * 1.2));
 }

@@ -1,0 +1,33 @@
+.mapleseed-button {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  border-radius: 3em;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Roboto', sans-serif;
+}
+.mapleseed-button--primary {
+  background-color: var(--tango);
+  color: white;
+}
+.mapleseed-button--primary:hover {
+  background-color: var(--tango-hover);
+}
+.mapleseed-button--primary--disabled {
+  background-color: var(--tango-disabled);
+  color: var(--warm-gray);
+}
+.mapleseed-button--secondary {
+  background-color: var(--petroleum);
+  color: white;
+}
+.mapleseed-button--secondary:hover {
+  background-color: var(--petroleum-hover);
+}
+.mapleseed-button--secondary--disabled {
+  background-color: var(--petroleum-disabled);
+  color: var(--warm-gray);
+}
