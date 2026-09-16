@@ -1,0 +1,32 @@
+name: Backend Code Quality Checks
+on:
+  push:
+    branches: [main]
+    paths: [backend/**]
+  pull_request:
+    branches: [main]
+    paths: [backend/**]
+jobs:
+  format:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-backend-deps
+      - name: Check Spotless formatting
+        run: ./gradlew spotlessCheck
+
+  lint:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-backend-deps
+      - name: Check PMD
+        run: ./gradlew pmdMain pmdTest
