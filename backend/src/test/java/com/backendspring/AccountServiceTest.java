@@ -17,7 +17,7 @@ public class AccountServiceTest {
   @Test
   void getAccountsShouldReturnAccountsForSuccessOutcome() throws InterruptedException {
     Random random = mock(Random.class);
-    when(random.nextInt(3)).thenReturn(0);
+    when(random.nextInt(4)).thenReturn(0);
 
     AccountService service = new AccountService(random);
 
@@ -31,10 +31,35 @@ public class AccountServiceTest {
   @Test
   void getAccountsShouldThrowForFailureOutcome() throws Exception {
     Random random = mock(Random.class);
-    when(random.nextInt(3)).thenReturn(2);
+    when(random.nextInt(4)).thenReturn(3);
 
     AccountService service = new AccountService(random);
 
     assertThrows(IllegalStateException.class, service::getAccounts);
+  }
+
+  @Test
+  void addAccountShouldReturnSuccessOutcome() throws InterruptedException {
+    Random random = mock(Random.class);
+    when(random.nextInt(2)).thenReturn(0);
+
+    AccountService service = new AccountService(random);
+
+    Account account = AccountExamples.oneServiceAccount();
+    service.addAccount(account);
+
+    assertTrue(true);
+  }
+
+  @Test
+  void addAccountShouldThrowForFailureOutcome() throws InterruptedException {
+    Random random = mock(Random.class);
+    when(random.nextInt(5)).thenReturn(4);
+
+    AccountService service = new AccountService(random);
+
+    Account account = AccountExamples.oneServiceAccount();
+
+    assertThrows(IllegalStateException.class, () -> service.addAccount(account));
   }
 }

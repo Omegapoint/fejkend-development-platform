@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -41,5 +42,18 @@ public class AccountControllerTest {
     assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     assertEquals("error", ((ErrorResponse) response.getBody()).status());
     assertEquals("Something went wrong", ((ErrorResponse) response.getBody()).message());
+  }
+
+  @Test
+  void shouldSucceedWhenAddAccount() throws Exception {
+    AccountService accountService = mock(AccountService.class);
+    AccountController controller = new AccountController(accountService);
+    AccountDto accountDto = AccountExamples.oneApiAccount();
+    doNothing().when(accountService).addAccount(accountDto.toAccount());
+
+    ResponseEntity<?> response = controller.addAccount(accountDto.accountNumber(), accountDto.balance(), accountDto.customName());
+
+    assertEquals(HttpStatus.OK, response.getStatusCode());
+    assertEquals(null, response.getBody());
   }
 }
