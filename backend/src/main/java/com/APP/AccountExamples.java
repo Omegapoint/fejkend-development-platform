@@ -1,8 +1,6 @@
 package com.APP;
 
-
 import com.API.model.AccountDto;
-
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -16,8 +14,7 @@ public final class AccountExamples {
     public static final BigDecimal ACCOUNT_2_BALANCE = BigDecimal.valueOf(320.0);
     public static final String ACCOUNT_2_NAME = "Checking";
 
-    private AccountExamples() {
-    }
+    private AccountExamples() {}
 
     public static Account oneServiceAccount() {
         return new Account(ACCOUNT_1_NUMBER, ACCOUNT_1_BALANCE, ACCOUNT_1_NAME);
@@ -25,9 +22,8 @@ public final class AccountExamples {
 
     public static List<Account> twoServiceAccounts() {
         return List.of(
-            oneServiceAccount(),
-            new Account(ACCOUNT_2_NUMBER, ACCOUNT_2_BALANCE, ACCOUNT_2_NAME)
-        );
+                oneServiceAccount(),
+                new Account(ACCOUNT_2_NUMBER, ACCOUNT_2_BALANCE, ACCOUNT_2_NAME));
     }
 
     public static AccountDto oneApiAccount() {
