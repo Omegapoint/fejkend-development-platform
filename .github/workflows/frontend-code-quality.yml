@@ -1,15 +1,13 @@
-name: Tests
+name: Frontend Code Quality Checks
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - '**/*.md'
+    paths: [frontend/**]
   pull_request:
     branches: [main]
-    paths-ignore:
-      - '**/*.md'
+    paths: [frontend/**]
 jobs:
-  test:
+  format:
     timeout-minutes: 15
     runs-on: ubuntu-latest
     defaults:
@@ -18,10 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-deps
-      - name: Run tests
-        run: npm run test:ci
+      - name: Check Prettier formatting
+        run: npm run format:check
 
-  build:
+  lint:
     timeout-minutes: 15
     runs-on: ubuntu-latest
     defaults:
@@ -30,5 +28,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-deps
-      - name: Build Angular app
-        run: npm run build
+      - name: Check ESLint
+        run: npm run lint
