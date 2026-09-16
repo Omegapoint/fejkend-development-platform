@@ -1,0 +1,17 @@
+.mapleseed-section {
+  border: 1px solid var(--warm-gray);
+  border-radius: 8px;
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.section-header {
+  margin-bottom: 16px;
+  color: var(--tango);
+}
+
+.section-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
