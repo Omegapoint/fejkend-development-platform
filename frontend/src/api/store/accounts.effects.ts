@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, from, map, of, switchMap } from 'rxjs';
-import { fetchAccounts } from '../accounts';
+import { addAccount, fetchAccounts } from '../accounts';
 import { AccountsActions } from './accounts.actions';
 
 @Injectable()
@@ -16,6 +16,20 @@ export class AccountsEffects {
           map((accounts) => AccountsActions.loadAccountsSuccess({ accounts })),
           catchError((error: Error) =>
             of(AccountsActions.loadAccountsFailure({ error: error.message })),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  addAccount$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(AccountsActions.addAccount),
+      switchMap(({ account }) =>
+        from(addAccount(account)).pipe(
+          map(() => AccountsActions.addAccountSuccess()),
+          catchError((error: Error) =>
+            of(AccountsActions.addAccountFailure({ error: error.message })),
           ),
         ),
       ),

@@ -11,8 +11,18 @@ export const loadAccountsFailure = createAction(
   props<{ error: string }>(),
 );
 
+export const addAccount = createAction('[Accounts] Add Account', props<{ account: Account }>());
+export const addAccountSuccess = createAction('[Accounts] Add Account Success');
+export const addAccountFailure = createAction(
+  '[Accounts] Add Account Failure',
+  props<{ error: string }>(),
+);
+
 export const AccountsActions = {
   loadAccounts,
   loadAccountsSuccess,
   loadAccountsFailure,
+  addAccount,
+  addAccountSuccess,
+  addAccountFailure,
 };
