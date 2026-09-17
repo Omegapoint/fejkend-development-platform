@@ -1,6 +1,7 @@
 package com.backendspring;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -26,12 +27,10 @@ public class AccountControllerTest {
         ResponseEntity<?> response = controller.getAccounts();
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(
-                AccountExamples.oneApiAccount().accountNumber(),
-                ((List<AccountDto>) response.getBody()).get(0).accountNumber());
-        assertEquals(
-                AccountExamples.oneApiAccount().balance(),
-                ((List<AccountDto>) response.getBody()).get(0).balance());
+        List<?> accounts = assertInstanceOf(List.class, response.getBody());
+        AccountDto account = assertInstanceOf(AccountDto.class, accounts.get(0));
+        assertEquals(AccountExamples.oneApiAccount().accountNumber(), account.accountNumber());
+        assertEquals(AccountExamples.oneApiAccount().balance(), account.balance());
     }
 
     @Test
