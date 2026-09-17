@@ -1,0 +1,12 @@
+<div>
+  <section class="mapleseed-page--layout" aria-label="Page content">
+    <section class="mapleseed-page--layout-left">
+      <h2 class="mapleseed-page--title">{{ headerLeft }}</h2>
+      <ng-content select="[page-left]"></ng-content>
+    </section>
+    <section class="mapleseed-page--layout-right">
+      <h2 class="mapleseed-page--title">{{ headerRight }}</h2>
+      <ng-content select="[page-right]"></ng-content>
+    </section>
+  </section>
+</div>
