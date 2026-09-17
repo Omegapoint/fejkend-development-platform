@@ -16,23 +16,23 @@ public class AccountServiceTest {
     @Test
     void getAccountsShouldReturnAccountsForSuccessOutcome() throws InterruptedException {
         Random random = mock(Random.class);
-        when(random.nextInt(4)).thenReturn(0);
+        when(random.nextInt(100)).thenReturn(0);
 
         AccountService service = new AccountService(random);
 
         List<Account> accounts = service.getAccounts();
 
         assertNotNull(accounts);
-        assertFalse(accounts.isEmpty());
+        assertEquals(AccountExamples.twoServiceAccounts().size(), accounts.size());
         assertEquals(
-                AccountExamples.oneServiceAccount().accountNumber(),
+                AccountExamples.twoServiceAccounts().get(0).accountNumber(),
                 accounts.get(0).accountNumber());
     }
 
     @Test
     void getAccountsShouldThrowForFailureOutcome() throws Exception {
         Random random = mock(Random.class);
-        when(random.nextInt(4)).thenReturn(3);
+        when(random.nextInt(100)).thenReturn(90);
 
         AccountService service = new AccountService(random);
 
