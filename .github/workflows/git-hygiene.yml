@@ -1,11 +1,13 @@
-name: Check No Merge Commits
+name: Git Hygiene
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened]
 
 jobs:
   check-no-merges:
+    name: Check No Merge Commits
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,3 +26,15 @@ jobs:
             exit 1
           fi
           echo "No merge commits found in PR."
+
+  commitlint:
+    name: Lint Commit Messages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Commitlint
+        uses: wagoid/commitlint-github-action@v6
