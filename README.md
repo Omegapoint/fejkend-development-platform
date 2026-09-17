@@ -66,7 +66,7 @@ When a pull request is opened or updated against `main`, the following automated
 
 1. **Git Hygiene** ([.github/workflows/git-hygiene.yml](.github/workflows/git-hygiene.yml))
    - **Check No Merge Commits**: Verifies that the PR branch contains no merge commits and has been cleanly rebased onto the target branch.
-   - **Lint Commit Messages**: Uses Commitlint to enforce [conventional commit message formats](https://www.conventionalcommits.org/en/v1.0.0/#summary) on all commits in the PR.
+   - **Check Commit Message Format**: Enforces conventional commit message formats (`<type>(<scope>): <subject>`) on all commits in the PR.
 
 2. **Frontend Quality & Tests**
    - **Frontend Code Quality** ([.github/workflows/frontend-code-quality.yml](.github/workflows/frontend-code-quality.yml)): Checks code formatting with Prettier and runs ESLint.
