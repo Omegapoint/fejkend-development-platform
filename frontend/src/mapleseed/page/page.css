@@ -1,0 +1,25 @@
+.mapleseed-page--layout {
+  font-family: 'Roboto', sans-serif;
+}
+
+.mapleseed-page--layout {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: 100vh;
+}
+
+.mapleseed-page--layout-left,
+.mapleseed-page--layout-right {
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+.mapleseed-page--layout-left {
+  border-right: 2px solid var(--warm-gray);
+}
+
+.mapleseed-page--title {
+  margin: 0 0 16px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
