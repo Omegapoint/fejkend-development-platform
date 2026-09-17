@@ -16,11 +16,11 @@ Uppgift 3: Skapa en tabell i en sektion till vänster på hemsidan som visar upp
 
 ## Del 2 – API-kommunikation
 
-Banken nyttjar [NgRX](https://ngrx.io/guide/store/walkthrough) för sin state-hantering. Detta används i sin tur för att standardisera API-anrop. Det finns i /api-mappen en _**effect**_ som lyssnar på en _**action**_. Den lyssnar på AccountsActions.loadAccounts och gör en dispatch på en AccountsActions.loadAccountsSuccess som har med sig all kontodata.
+Banken nyttjar [NgRX](https://ngrx.io/guide/store/walkthrough) för sin state-hantering. Detta används i sin tur för att standardisera API-anrop. Det finns i /api-mappen en _**effect**_ som lyssnar på en _**action**_. Den lyssnar på `AccountsActions.loadAccounts` och gör en dispatch på en `AccountsActions.loadAccountsSuccess` som har med sig all kontodata.
 
 Uppgift 4: Skapa en NgRX-store som innehåller hårdkodad kontodata. Alltså, flytta mockdatan från uppgift 2 till ett initial state i en NgRX-store. Använd en _**selector**_ för att hämta datan från NgRX-store.
 
-Uppgift 5: Skapa en _**reducer**_ som lägger in kontouppgifter i store och låt den lyssna på AccountsActions.loadAccountsSuccess, vars payload den nyttjar för att lägga in kontodata i store. Lägg till en dispatch av AccountsActions.loadAccounts så att den körs när tabellkomponenten skapas.
+Uppgift 5: Skapa en _**reducer**_ som lägger in kontouppgifter i store och låt den lyssna på `AccountsActions.loadAccountsSuccess`, vars payload den nyttjar för att lägga in kontodata i store. Lägg till en dispatch av `AccountsActions.loadAccounts` så att den körs när tabellkomponenten skapas.
 
 ## Del 3 – Wizard
 
