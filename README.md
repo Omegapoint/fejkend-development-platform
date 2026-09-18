@@ -1,31 +1,23 @@
-# fejkend-development-platform
+# Fejkend-development-platform
 
-Learning project: an Angular frontend talks to a minimal mock backend. The
-backend isn't meant to be studied — it just simulates a Java-style API so
+This is a learning project where an Angular frontend talks to a minimal mock backend. The
+backend isn't meant to be studied — it just simulates an API so
 the frontend has something realistic to call.
 
 ## Structure
 
-- `/backend` — mock API server (Node.js, no dependencies). Download and run, don't modify.
-- `/frontend` — Angular app. This is where the actual learning/work happens.
+- [`/backend`](backend) — mock Spring Boot API server. Download and run, don't modify.
+- [`/frontend`](frontend) — Angular app. This is where the actual learning/work happens.
 
-## Running the backend
+## Getting started
 
-```bash
-cd backend
-./gradlew bootRun
-```
+The project consists of two applications that run together. Follow the setup
+and run instructions in the component READMEs:
 
-Server listens on `http://localhost:8080` and exposes `GET /exp-api/accounts`.
-Swagger UI is available at `http://localhost:8080/swagger-ui/index.html`, where
-you can inspect the API and try the endpoint directly from the browser.
-
-To run the backend tests, use `./gradlew test`.
-
-Each request is answered after a random delay (200–1500ms) with one of three
-fixed outcomes, picked at random: two different lists of accounts (fields:
-`account-number`, `balance`, `custom-name`) and one error payload. This
-simulates real-world network latency and failures for the frontend to handle.
+- [`frontend/README.md`](frontend/README.md) — frontend prerequisites, local
+  development, Storybook, tests, and code quality checks.
+- [`backend/README.md`](backend/README.md) — backend prerequisites, API server,
+  Swagger UI, tests, and build commands.
 
 ## Ways of working in FDP
 
