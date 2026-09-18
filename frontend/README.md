@@ -1,16 +1,47 @@
-# FejkendDevelopmentPlatform
+# Fejkend Development Platform Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.22.
+This is the Angular frontend for the Fejkend Development Platform. The mock
+backend must be running separately for API-backed features to work.
+
+## Prerequisites
+
+- Node.js 24 and npm 11.19.0
+- Git and a modern web browser
+
+The backend requires JDK 25. See [`../backend/README.md`](../backend/README.md)
+for backend setup instructions. The exact npm version is declared in
+`package.json`.
 
 ## Development server
 
-To start a local development server, run:
+From this directory, install the dependencies and start the frontend:
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`. Start the backend in a separate terminal before
+using features that call the API:
+
+```bash
+cd ../backend
+./gradlew bootRun
+```
+
+The backend listens on `http://localhost:8080`.
+
+To install exactly from the lockfile, use `npm ci` instead of `npm install`.
+
+## Storybook
+
+To start Storybook, run:
+
+```bash
+npm run storybook
+```
+
+Storybook is available at `http://localhost:6006/`.
 
 ## Code scaffolding
 
@@ -38,21 +69,20 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+To execute tests with the [Vitest](https://vitest.dev/) test runner, use:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+For a single non-watch CI run, use `npm run test:ci`.
 
-For end-to-end (e2e) testing, run:
+## Code quality
 
 ```bash
-ng e2e
+npm run lint
+npm run format:check
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
 ## Additional Resources
 
