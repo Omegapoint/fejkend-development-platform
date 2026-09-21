@@ -1,69 +1,81 @@
-# Fejkend-development-platform
+# Fejkend Development Platform
 
-This is a learning project where an Angular frontend talks to a minimal mock backend. The
-backend isn't meant to be studied — it just simulates an API so
-the frontend has something realistic to call.
+Welcome to FDP! This project is a learning platform that mimics patterns and
+technologies used in Swedbank's Frontend Development Platform.
 
-## Structure
+The repository has an Angular frontend, a Spring Boot mock backend, and lab
+instructions for building an account-opening flow. This README is the overview
+and navigation page. The frontend and backend READMEs are the source of truth
+for setup, run, test, build, and code-quality commands.
 
-- [`/backend`](backend) — mock Spring Boot API server. Download and run, don't modify.
-- [`/frontend`](frontend) — Angular app. This is where the actual learning/work happens.
+## Project Overview
 
-## Getting started
-
-The project consists of two applications that run together. Follow the setup
-and run instructions in the component READMEs:
-
-- [`frontend/README.md`](frontend/README.md) — frontend prerequisites, local
-  development, Storybook, tests, and code quality checks.
-- [`backend/README.md`](backend/README.md) — backend prerequisites, API server,
+- [`/frontend`](frontend) — Angular app and main lab work area. This represents FDP. See
+  [`frontend/README.md`](frontend/README.md) for frontend setup, local
+  development, Storybook, tests, build, linting, and formatting.
+- [`/backend`](backend) — Spring Boot mock API server. This represents Andromeda. See
+  [`backend/README.md`](backend/README.md) for backend setup, API details,
   Swagger UI, tests, and build commands.
+- [`instructions.md`](instructions.md) — lab exercise walkthrough for building
+  the table, API communication, and wizard flow.
 
-## Ways of working in FDP
+## Getting Started
 
-### PRs and linear commit history
+At a glance, the project needs Node.js and npm for the frontend, JDK for the
+backend, Git, and a modern web browser. Exact versions and commands live in the
+component READMEs:
 
-FDP uses **PRs** where code quality checks are run automatically. In FDP a PR cannot be merged until all checks have passed. Due to technical limitations of this repo, we need to manually verify that all checks have passed before merging.
+1. Start the frontend with the instructions in
+   [`frontend/README.md`](frontend/README.md).
+2. Start the backend in a separate terminal with the instructions in
+   [`backend/README.md`](backend/README.md) when working with API-backed
+   features.
 
-FDP uses a **linear git history** (and _no merge commits_) so **Rebase and merge** is used when merging PRs.
+The frontend runs on `http://localhost:4200/`. The backend runs on
+`http://localhost:8080/`.
+
+## Where to Find Things
+
+- Frontend development, Storybook, tests, builds, and code quality:
+  [`frontend/README.md`](frontend/README.md)
+- Backend development, API endpoints, Swagger UI, tests, and builds:
+  [`backend/README.md`](backend/README.md)
+- Lab exercises for learners: [`instructions.md`](instructions.md)
+- CI checks: [`.github/workflows`](.github/workflows)
+
+## Ways of Working in FDP
+
+This platform also mimics some of the ways of working found in FDP:
+
+### PRs and CI checks
+
+FDP uses **PRs** where code quality checks are run automatically. In FDP a PR
+cannot be merged until all checks have passed. Due to technical limitations of
+this repo, we need to manually verify that all checks have passed before
+merging.
+
+The CI checks cover git hygiene, frontend formatting, linting, tests and build,
+and backend formatting, static analysis, tests and build. See
+[`.github/workflows`](.github/workflows) for the exact workflow definitions.
+
+### Linear commit history
+
+FDP uses a **linear git history** (and _no merge commits_) so **Rebase and
+merge** is used when merging PRs.
 
 ### Commit messages
 
-Example: `feat(FEJK-1337): implement dropdown component`
-
-FDP enforces the format of commit messages, which should be written in the following format:
+FDP enforces the allowed format of commit messages, which should be written in the
+following format:
 
 `<type>(<project name>-<issue number>): <regular commit message>`
 
-- **type** must be one of the following:
-  - feat
-  - chore
-  - test
-  - fix
-  - refactor
+- **type** must be one of the following: `feat`, `fix`, `docs`, `style`,
+  `refactor`, `perf`, `test`, `chore`, `build`, or `ci`
+- **project name** should be `FEJK` in this project
+- **issue number** should be the number of the GitHub issue or issues it is
+  associated with
+- **regular commit message** should describe what the commit does. Example:
+  `add colors to global css`
 
-- **project name** Should be FEJK in this project
-
-- **issue number** Should be the number of the github issue(s) it's associated with.
-
-- **regular commit message** Should be a description of what the commit does. Example: add colors to global css
-
-### Tempus
-
-While this is not strictly enforced in FDP, it is common that **commit messages are written in the imperative**: "Fix bug" and not "Fixed bug" or "Fixes bug". This convention matches up with commit messages generated by commands like git merge and git revert. Recommended reading: [A Note About Git Commit Messages](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
-
-### Automated CI checks (GitHub Actions)
-
-When a pull request is opened or updated against `main`, the following automated checks are executed:
-
-1. **Git Hygiene** ([.github/workflows/git-hygiene.yml](.github/workflows/git-hygiene.yml))
-   - **Check No Merge Commits**: Verifies that the PR branch contains no merge commits and has been cleanly rebased onto the target branch.
-   - **Check Commit Message Format**: Enforces conventional commit message formats (`<type>(<scope>): <subject>`) on all commits in the PR.
-
-2. **Frontend Quality & Tests**
-   - **Frontend Code Quality** ([.github/workflows/frontend-code-quality.yml](.github/workflows/frontend-code-quality.yml)): Checks code formatting with Prettier and runs ESLint.
-   - **Frontend Tests** ([.github/workflows/frontend-test.yml](.github/workflows/frontend-test.yml)): Runs Vitest unit tests and builds the Angular application.
-
-3. **Backend Quality & Tests**
-   - **Backend Code Quality** ([.github/workflows/backend-code-quality.yml](.github/workflows/backend-code-quality.yml)): Checks Java formatting with Spotless and runs PMD static analysis.
-   - **Backend Tests** ([.github/workflows/backend-test.yml](.github/workflows/backend-test.yml)): Runs Gradle unit tests and builds the backend.
+Example: `feat(FEJK-1337): implement dropdown component`
